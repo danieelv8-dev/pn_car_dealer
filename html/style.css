@@ -1,13 +1,15 @@
 :root {
-  --accent: #d64b43;
-  --accent-hover: #e35c52;
-  --surface: rgba(15, 17, 18, .94);
-  --surface-soft: rgba(20, 22, 23, .88);
-  --line: rgba(255, 255, 255, .1);
-  --text: #f2f0ed;
-  --muted: #a2a4a3;
+  --accent: #c63d35;
+  --accent-hover: #a92f29;
+  --ink: #202324;
+  --secondary: #646a6b;
+  --paper: #f4f2ed;
+  --paper-white: #fbfaf7;
+  --rule: #d9d7d1;
+  --dark: #171a1b;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: var(--text);
+  color-scheme: light;
+  color: var(--ink);
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
@@ -15,224 +17,221 @@ html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background:
 body, button, input, select { font-family: Inter, "Segoe UI", Arial, sans-serif; }
 button, input, select { font-size: inherit; }
 button { cursor: pointer; }
-button:disabled { opacity: .48; cursor: wait; }
+button:disabled { opacity: .5; cursor: wait; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
 svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Full-screen showroom: the real FiveM scene remains visible in the middle. */
+/* Opaque paper panels keep the catalogue neutral against the live game scene. */
 .aplikacja { position: fixed; inset: 0; display: none; padding: 0; }
 .aplikacja.otwarta { display: flex; }
 #aplikacja[hidden], #aplikacja:not(.otwarta) { display: none !important; visibility: hidden !important; pointer-events: none !important; }
 #aplikacja.otwarta:not([hidden]) { visibility: visible; pointer-events: auto; }
 .salon { position: relative; isolation: isolate; display: grid; grid-template-rows: 76px minmax(0, 1fr); width: 100%; height: 100%; overflow: hidden; }
-.naglowek { z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 3vw, 58px); border-bottom: 1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(10,12,13,.86), rgba(10,12,13,.55)); }
+.naglowek { z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 3vw, 58px); border-bottom: 1px solid rgba(255,255,255,.12); background: rgba(20,23,24,.94); }
 .marka { display: flex; align-items: center; gap: 12px; min-width: 240px; }
 .znak { width: 38px; height: 38px; display: grid; place-items: center; color: #fff; background: var(--accent); font-size: 25px; line-height: 1; font-weight: 850; letter-spacing: -.08em; }
 .marka-tekst { display: flex; flex-direction: column; gap: 4px; }
 .marka-tekst b { color: #f3f1ed; font-size: 12px; font-weight: 800; letter-spacing: .13em; }
-.marka-tekst b span { color: #e77a71; }
-.marka-tekst small { color: #a8aaa8; font-size: 8px; letter-spacing: .18em; font-weight: 650; }
-.marka-tekst i { padding: 0 3px; color: var(--accent); font-style: normal; }
-.naglowek-srodek { color: #d4d5d2; font-size: 10px; letter-spacing: .17em; font-weight: 650; }
-.naglowek-prawo { display: flex; align-items: center; gap: 9px; color: #c1c3c0; font-size: 10px; }
-.skrot-klawisza { display: inline-grid; min-width: 29px; height: 25px; place-items: center; border: 1px solid rgba(255,255,255,.2); color: #dedfdb; font-size: 9px; font-weight: 700; }
+.marka-tekst b span { color: #e8786f; }
+.marka-tekst small { color: #b8bcba; font-size: 9px; letter-spacing: .16em; font-weight: 650; }
+.marka-tekst i { padding: 0 3px; color: #e8786f; font-style: normal; }
+.naglowek-srodek { color: #e2e3e0; font-size: 11px; letter-spacing: .16em; font-weight: 650; }
+.naglowek-prawo { display: flex; align-items: center; gap: 9px; color: #e1e2de; font-size: 11px; }
+.skrot-klawisza { display: inline-grid; min-width: 31px; height: 26px; place-items: center; border: 1px solid rgba(255,255,255,.28); color: #f2f2ee; font-size: 10px; font-weight: 700; }
 .zamknij-opis { margin-right: 8px; }
-.zamknij { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2); color: #f5f3ee; background: rgba(0,0,0,.18); transition: background .15s, border-color .15s; }
-.zamknij:hover { border-color: var(--accent); background: rgba(214,75,67,.2); }
-.zamknij svg { width: 16px; height: 16px; }
+.zamknij { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.28); color: #f5f3ee; background: transparent; transition: background .15s, border-color .15s; }
+.zamknij:hover { border-color: #f08b83; background: rgba(198,61,53,.32); }
+.zamknij svg { width: 17px; height: 17px; }
 
-.wnetrze { min-height: 0; display: grid; grid-template-columns: clamp(285px, 23vw, 360px) minmax(0, 1fr) clamp(315px, 24vw, 385px); gap: clamp(12px, 1.35vw, 24px); padding: 14px clamp(24px, 3vw, 58px) clamp(72px, 9vh, 108px); }
-.katalog, .szczegoly { min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.1); background: var(--surface); box-shadow: 0 12px 36px rgba(0,0,0,.22); backdrop-filter: blur(16px); }
-.katalog { padding: 21px 17px 0; }
-.katalog-naglowek { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-.eyebrow { color: #e27970; font-size: 9px; font-weight: 750; letter-spacing: .14em; }
-.katalog h1 { margin: 9px 0 0; color: #f3f1ed; font-size: clamp(20px, 1.5vw, 24px); line-height: 1.18; font-weight: 650; letter-spacing: -.045em; }
-.katalog h1 em { color: #e46b62; font-style: normal; }
-.indeks { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding-bottom: 2px; color: #f5f3ed; }
-.indeks b { font-size: 19px; line-height: 1; font-weight: 650; }
-.indeks small { color: var(--muted); font-size: 9px; }
-.pole-szukania { height: 42px; flex: 0 0 42px; display: flex; align-items: center; gap: 10px; padding: 0 11px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.045); transition: border-color .15s, background .15s; }
-.pole-szukania:focus-within { border-color: rgba(226,107,98,.8); background: rgba(255,255,255,.07); }
-.pole-szukania svg { width: 16px; height: 16px; color: #aeb0ad; }
-.pole-szukania input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 12px; }
-.pole-szukania input::placeholder { color: #888b89; }
-.pole-szukania input::-webkit-search-cancel-button { filter: grayscale(1) brightness(2); }
-.szukaj-oznaka { color: #888b89; font-size: 16px; }
-.sekcja-pasek { display: flex; align-items: center; justify-content: space-between; color: #aeb0ad; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
+.wnetrze { min-height: 0; display: grid; grid-template-columns: clamp(320px, 24vw, 400px) minmax(0, 1fr) clamp(345px, 25vw, 420px); gap: clamp(12px, 1.35vw, 24px); padding: 14px clamp(24px, 3vw, 58px) clamp(72px, 9vh, 108px); }
+.katalog, .szczegoly { min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 1px solid rgba(22,26,27,.13); background: var(--paper); box-shadow: 0 12px 36px rgba(0,0,0,.22); }
+.katalog { padding: 23px 19px 0; }
+.katalog-naglowek { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 19px; }
+.eyebrow { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.katalog h1 { margin: 9px 0 0; color: var(--ink); font-size: clamp(22px, 1.65vw, 28px); line-height: 1.13; font-weight: 680; letter-spacing: -.045em; }
+.katalog h1 em { color: var(--accent); font-style: normal; }
+.indeks { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding-bottom: 2px; color: var(--ink); }
+.indeks b { font-size: 22px; line-height: 1; font-weight: 700; }
+.indeks small { color: var(--secondary); font-size: 10px; }
+.pole-szukania { height: 44px; flex: 0 0 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid #cfcdc7; background: var(--paper-white); transition: border-color .15s, box-shadow .15s; }
+.pole-szukania:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(198,61,53,.1); }
+.pole-szukania svg { width: 17px; height: 17px; color: #747a7a; }
+.pole-szukania input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 13px; }
+.pole-szukania input::placeholder { color: #858a89; }
+.pole-szukania input::-webkit-search-cancel-button { filter: grayscale(1); }
+.szukaj-oznaka { color: #858a89; font-size: 17px; }
+.sekcja-pasek { display: flex; align-items: center; justify-content: space-between; color: #636969; font-size: 10px; font-weight: 800; letter-spacing: .11em; }
 .kategorie-tytul { margin: 19px 0 9px; }
-#liczba-kategorii { color: #8e918f; font-size: 9px; }
+#liczba-kategorii { color: #777d7d; font-size: 10px; }
 .kategorie { display: flex; flex-wrap: wrap; gap: 6px; }
-.kategoria-przycisk { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; padding: 0 9px; border: 1px solid rgba(255,255,255,.13); color: #c2c4c1; background: rgba(255,255,255,.025); font-size: 10px; font-weight: 550; white-space: nowrap; transition: color .15s, background .15s, border-color .15s; }
-.kategoria-przycisk:hover { border-color: rgba(226,107,98,.65); color: #fff; }
-.kategoria-przycisk.aktywna { border-color: rgba(226,107,98,.8); color: #fff; background: rgba(214,75,67,.18); }
-.kategoria-przycisk .ilosc { color: #929592; font-size: 9px; }
-.kategoria-przycisk.aktywna .ilosc { color: #f2aaa4; }
-.lista-naglowek { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 7px; }
-.sortowanie-etykieta { display: flex; align-items: center; gap: 5px; color: #969996; font-size: 9px; white-space: nowrap; }
-.sortowanie-etykieta select { max-width: 112px; border: 0; outline: 0; color: #e3e3df; background: transparent; font-size: 10px; cursor: pointer; }
-.sortowanie-etykieta option { color: #eee; background: #171919; }
-.lista-pojazdow { min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; overflow: auto; padding: 4px 3px 12px 0; scrollbar-width: thin; scrollbar-color: #686b68 transparent; }
-.lista-pojazdow::-webkit-scrollbar { width: 4px; }
-.lista-pojazdow::-webkit-scrollbar-thumb { background: #686b68; }
-.pojazd-karta { position: relative; width: 100%; min-height: 72px; display: flex; align-items: center; gap: 11px; padding: 7px; border: 1px solid rgba(255,255,255,.075); color: #f3f1ed; background: rgba(255,255,255,.035); text-align: left; transition: border-color .14s, background .14s; }
-.pojazd-karta:hover { border-color: rgba(255,255,255,.26); background: rgba(255,255,255,.075); }
-.pojazd-karta.aktywna { border-color: rgba(226,107,98,.85); background: rgba(214,75,67,.13); box-shadow: inset 3px 0 var(--accent); }
-.pojazd-miniatura { position: relative; flex: 0 0 82px; width: 82px; height: 56px; display: grid; place-items: center; overflow: hidden; background: #292c2c; }
-.pojazd-miniatura::after { position: absolute; right: 7px; bottom: 5px; left: 7px; height: 1px; background: rgba(255,255,255,.16); content: ""; }
-.pojazd-miniatura svg { width: 76px; height: 44px; color: #e78a82; stroke-width: 1.25; }
-.pojazd-miniatura.motocykl svg { width: 66px; height: 38px; }
+.kategoria-przycisk { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 10px; border: 1px solid #d3d1cb; color: #434949; background: rgba(255,255,255,.45); font-size: 11px; font-weight: 600; white-space: nowrap; transition: color .15s, background .15s, border-color .15s; }
+.kategoria-przycisk:hover { border-color: #a9a39c; color: #171a1b; }
+.kategoria-przycisk.aktywna { border-color: var(--accent); color: #fff; background: var(--accent); }
+.kategoria-przycisk .ilosc { color: #787e7e; font-size: 10px; }
+.kategoria-przycisk.aktywna .ilosc { color: #ffe3e0; }
+.lista-naglowek { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 8px; }
+.sortowanie-etykieta { display: flex; align-items: center; gap: 5px; color: #6b7070; font-size: 10px; white-space: nowrap; }
+.sortowanie-etykieta select { max-width: 120px; border: 0; outline: 0; color: #242829; background: transparent; font-size: 11px; font-weight: 650; cursor: pointer; }
+.sortowanie-etykieta option { color: #222; background: #f4f2ed; }
+.lista-pojazdow { min-height: 0; flex: 1; display: flex; flex-direction: column; gap: 7px; overflow: auto; padding: 4px 3px 12px 0; scrollbar-width: thin; scrollbar-color: #bbb9b2 transparent; }
+.lista-pojazdow::-webkit-scrollbar { width: 5px; }
+.lista-pojazdow::-webkit-scrollbar-thumb { background: #bbb9b2; }
+.pojazd-karta { position: relative; width: 100%; min-height: 78px; display: flex; align-items: center; gap: 11px; padding: 8px; border: 1px solid #e0ded8; color: var(--ink); background: var(--paper-white); text-align: left; transition: border-color .14s, background .14s, transform .14s; }
+.pojazd-karta:hover { border-color: #aaa69e; background: #fff; transform: translateX(2px); }
+.pojazd-karta.aktywna { border-color: var(--accent); background: #fff9f7; box-shadow: inset 3px 0 var(--accent); }
+.pojazd-miniatura { position: relative; flex: 0 0 92px; width: 92px; height: 60px; display: grid; place-items: center; overflow: hidden; background: #e7e5df; }
+.pojazd-miniatura::after { position: absolute; right: 7px; bottom: 5px; left: 7px; height: 1px; background: rgba(30,35,36,.15); content: ""; }
+.pojazd-miniatura svg { width: 82px; height: 46px; color: #6b7373; stroke-width: 1.25; }
+.pojazd-miniatura.motocykl svg { width: 70px; height: 40px; }
 .miniatura-awaryjna { width: 100%; height: 100%; display: grid; place-items: center; }
 .miniatura-awaryjna.ukryta { display: none; }
 .miniatura-zdjecie { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .15s; }
-.miniatura-zdjecie.wczytane { opacity: .93; }
+.miniatura-zdjecie.wczytane { opacity: 1; }
 .pojazd-tresc { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
-.pojazd-tresc small { overflow: hidden; color: #a7aaa7; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-overflow: ellipsis; white-space: nowrap; }
-.pojazd-tresc b { overflow: hidden; color: #f5f3ef; font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-.pojazd-tresc strong { color: #ef8a81; font-size: 11px; font-weight: 700; }
-.pojazd-prawa { padding: 0 3px; color: #9a9d9a; font-size: 20px; }
-.pusto { margin-top: 9px; padding: 22px 10px; border: 1px dashed rgba(255,255,255,.2); color: #c0c2bf; font-size: 12px; line-height: 1.6; text-align: center; }
-.katalog-stopka { height: 40px; flex: 0 0 40px; display: flex; align-items: center; gap: 9px; border-top: 1px solid rgba(255,255,255,.09); color: #9b9e9b; font-size: 10px; }
-.status-punkt { width: 7px; height: 7px; border-radius: 50%; background: #86b378; box-shadow: 0 0 10px rgba(134,179,120,.4); }
+.pojazd-tresc small { overflow: hidden; color: #686e6e; font-size: 10px; font-weight: 750; letter-spacing: .055em; text-overflow: ellipsis; white-space: nowrap; }
+.pojazd-tresc b { overflow: hidden; color: #202425; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.pojazd-tresc strong { color: #3a4141; font-size: 12px; font-weight: 700; }
+.pojazd-prawa { padding: 0 3px; color: #777d7d; font-size: 20px; }
+.pusto { margin-top: 9px; padding: 22px 10px; border: 1px dashed #c7c5be; color: #555b5b; font-size: 13px; line-height: 1.6; text-align: center; }
+.katalog-stopka { height: 42px; flex: 0 0 42px; display: flex; align-items: center; gap: 9px; border-top: 1px solid var(--rule); color: #737978; font-size: 10px; }
+.status-punkt { width: 7px; height: 7px; border-radius: 50%; background: #64835a; }
 
 .ekspozycja { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .ekspozycja-gora { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: flex-start; justify-content: flex-end; pointer-events: none; }
 .pojazd-na-scenie { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.obrot { display: flex; align-items: center; gap: 9px; padding: 8px; border: 1px solid rgba(255,255,255,.14); background: rgba(14,16,17,.72); backdrop-filter: blur(10px); pointer-events: auto; }
-.obrot > span { padding: 0 3px; color: #c5c7c4; font-size: 9px; font-weight: 700; letter-spacing: .09em; }
+.obrot { display: flex; align-items: center; gap: 9px; padding: 8px; border: 1px solid rgba(255,255,255,.24); color: #f5f4ef; background: rgba(22,25,26,.86); box-shadow: 0 3px 12px rgba(0,0,0,.18); pointer-events: auto; }
+.obrot > span { padding: 0 3px; color: #e4e4df; font-size: 10px; font-weight: 750; letter-spacing: .08em; }
 .obrot-przyciski { display: flex; gap: 4px; }
-.obrot-przyciski button { width: 34px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.17); color: #f3f1ed; background: rgba(255,255,255,.04); transition: border-color .15s, background .15s; }
-.obrot-przyciski button:hover { border-color: var(--accent); background: rgba(214,75,67,.2); }
-.obrot-przyciski svg { width: 16px; height: 16px; }
-.blad-podgladu { position: absolute; z-index: 3; top: 50%; left: 50%; max-width: 85%; padding: 13px 17px; transform: translate(-50%,-50%); border: 1px solid rgba(255,255,255,.15); color: #fff; background: #3c211f; font-size: 12px; box-shadow: 0 8px 30px #0008; }
+.obrot-przyciski button { width: 36px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.22); color: #f5f4ef; background: rgba(255,255,255,.05); transition: border-color .15s, background .15s; }
+.obrot-przyciski button:hover { border-color: #ef8b83; background: rgba(198,61,53,.35); }
+.obrot-przyciski svg { width: 17px; height: 17px; }
+.blad-podgladu { position: absolute; z-index: 3; top: 50%; left: 50%; max-width: 85%; padding: 14px 18px; transform: translate(-50%,-50%); border: 1px solid rgba(255,255,255,.2); color: #fff; background: #332321; font-size: 13px; box-shadow: 0 8px 30px #0008; }
 .scena-demo { display: none; }
-.demo-mode .scena-demo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; color: #eee; text-align: center; pointer-events: none; }
+.demo-mode .scena-demo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px; color: #eee; text-align: center; pointer-events: none; }
 .demo-mode .scena-demo svg { width: min(92%, 760px); height: auto; overflow: visible; filter: drop-shadow(0 25px 22px rgba(0,0,0,.48)); }
-.demo-mode .scena-demo span { padding: 9px 13px; border: 1px solid rgba(255,255,255,.16); color: #c8cbc8; background: rgba(14,16,17,.72); font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.demo-mode .scena-demo span { padding: 10px 14px; border: 1px solid rgba(255,255,255,.2); color: #fff; background: rgba(22,25,26,.82); font-size: 10px; font-weight: 750; letter-spacing: .12em; }
 
-.szczegoly { padding: 22px 20px 18px; }
-.szczegoly-gora { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
-.oferta-numer { margin-top: 6px; color: #8f9390; font-size: 9px; letter-spacing: .1em; }
-.oferta-numer b { color: #d6d8d4; font-weight: 650; }
-.znacznik-kategorii { max-width: 48%; overflow: hidden; padding: 6px 8px; border: 1px solid rgba(255,255,255,.15); color: #c9cbc7; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
-.szczegoly-opis { padding: 21px 0 19px; }
-.model-marki { color: #e57970; font-size: 10px; font-weight: 750; letter-spacing: .13em; }
-.szczegoly h2 { margin: 8px 0 8px; color: #f6f4f0; font-size: clamp(25px, 2vw, 34px); line-height: 1.08; font-weight: 650; letter-spacing: -.045em; }
-.szczegoly-podtytul { color: #a5a8a5; font-size: 11px; }
-.szczegoly-podtytul span { margin-left: 4px; color: #e2e2dd; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.cena-panel { display: flex; flex-direction: column; gap: 7px; padding: 17px 0 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.cena-etykieta { color: #a7aaa7; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
-.cena { color: #fff; font-size: clamp(29px, 2.2vw, 36px); line-height: 1; font-weight: 650; letter-spacing: -.04em; }
-.cena-adnotacja { color: #929693; font-size: 10px; }
+.szczegoly { padding: 23px 21px 19px; background: var(--paper-white); }
+.szczegoly-gora { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 17px; border-bottom: 1px solid var(--rule); }
+.oferta-numer { margin-top: 6px; color: #747a79; font-size: 10px; letter-spacing: .08em; }
+.oferta-numer b { color: #343a3b; font-weight: 700; }
+.znacznik-kategorii { max-width: 48%; overflow: hidden; padding: 6px 9px; border: 1px solid #d5d3cd; color: #4e5555; background: #f4f2ed; font-size: 10px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.szczegoly-opis { padding: 22px 0 20px; }
+.model-marki { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .11em; }
+.szczegoly h2 { margin: 8px 0 8px; color: #202425; font-size: clamp(27px, 2vw, 36px); line-height: 1.06; font-weight: 700; letter-spacing: -.045em; }
+.szczegoly-podtytul { color: #727877; font-size: 12px; }
+.szczegoly-podtytul span { margin-left: 4px; color: #343a3b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+.cena-panel { display: flex; flex-direction: column; gap: 7px; padding: 17px 0 19px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.cena-etykieta { color: #737978; font-size: 10px; font-weight: 800; letter-spacing: .11em; }
+.cena { color: #202425; font-size: clamp(31px, 2.3vw, 39px); line-height: 1; font-weight: 720; letter-spacing: -.045em; }
+.cena-adnotacja { color: #747a79; font-size: 11px; }
 .specyfikacja { padding-top: 19px; }
-.specyfikacja-tytul { margin-bottom: 8px; color: #a7aaa7; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
-.spec-wiersz { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.065); color: #aeb1ae; font-size: 11px; }
-.spec-wiersz strong { overflow: hidden; color: #e7e7e2; font-size: 11px; font-weight: 550; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
-.zakup { margin-top: auto; padding-top: 17px; }
-.platnosc-naglowek { margin-bottom: 9px; color: #a7aaa7; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
-.metody { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
-.metoda { min-width: 0; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid rgba(255,255,255,.15); color: #c8cac7; background: rgba(255,255,255,.025); font-size: 11px; text-align: left; transition: border-color .15s, background .15s; }
-.metoda svg { width: 16px; height: 16px; color: #a7aaa7; }
-.metoda:hover { border-color: rgba(255,255,255,.35); }
-.metoda.aktywna { border-color: rgba(226,107,98,.85); color: #fff; background: rgba(214,75,67,.14); }
-.metoda.aktywna svg { color: #f08a82; }
-.okrag { width: 8px; height: 8px; margin-left: auto; border: 1px solid #797d7a; border-radius: 50%; }
-.metoda.aktywna .okrag { border: 2px solid #f1a19b; background: var(--accent); box-shadow: inset 0 0 0 1px #171919; }
-.przycisk-kup, .przycisk-test { width: 100%; min-height: 47px; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 0 14px; border: 1px solid transparent; color: #fff; font-size: 12px; font-weight: 700; text-align: left; transition: background .15s, border-color .15s, transform .15s; }
-.przycisk-kup { background: var(--accent); }
+.specyfikacja-tytul { margin-bottom: 8px; color: #737978; font-size: 10px; font-weight: 800; letter-spacing: .11em; }
+.spec-wiersz { min-height: 35px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #eceae5; color: #666d6d; font-size: 12px; }
+.spec-wiersz strong { overflow: hidden; color: #292f30; font-size: 12px; font-weight: 650; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.zakup { margin-top: auto; padding-top: 18px; }
+.platnosc-naglowek { margin-bottom: 10px; color: #626969; font-size: 10px; font-weight: 800; letter-spacing: .11em; }
+.metody { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 11px; }
+.metoda { min-width: 0; height: 42px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #d6d4ce; color: #414747; background: #fff; font-size: 12px; text-align: left; transition: border-color .15s, background .15s; }
+.metoda svg { width: 16px; height: 16px; color: #6d7474; }
+.metoda:hover { border-color: #989c99; }
+.metoda.aktywna { border-color: var(--accent); color: #292f30; background: #fff8f6; }
+.metoda.aktywna svg { color: var(--accent); }
+.okrag { width: 8px; height: 8px; margin-left: auto; border: 1px solid #929795; border-radius: 50%; }
+.metoda.aktywna .okrag { border: 2px solid var(--accent); background: var(--accent); box-shadow: inset 0 0 0 1px white; }
+.przycisk-kup, .przycisk-test { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 0 14px; border: 1px solid transparent; font-size: 13px; font-weight: 750; text-align: left; transition: background .15s, border-color .15s, transform .15s; }
+.przycisk-kup { color: #fff; background: var(--accent); }
 .przycisk-kup:hover { background: var(--accent-hover); }
 .przycisk-kup:active, .przycisk-test:active { transform: translateY(1px); }
-.przycisk-kup svg { width: 17px; height: 17px; }
-.przycisk-test { min-height: 43px; margin-top: 7px; border-color: rgba(255,255,255,.17); color: #e7e8e4; background: rgba(255,255,255,.035); }
-.przycisk-test:hover { border-color: rgba(255,255,255,.36); background: rgba(255,255,255,.08); }
-.przycisk-test small { color: #aeb0ad; font-size: 9px; font-weight: 600; }
-.zakup-notka { margin: 10px 0 0; color: #929693; font-size: 9px; line-height: 1.5; }
-.stopka { display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 3vw, 58px); color: rgba(241,242,238,.58); font-size: 8px; font-weight: 650; letter-spacing: .11em; text-shadow: 0 1px 5px #000; }
-.stopka i, .stopka b { color: #e57970; font-style: normal; }
+.przycisk-kup svg { width: 18px; height: 18px; }
+.przycisk-test { min-height: 44px; margin-top: 8px; border-color: #d4d2cc; color: #343a3b; background: transparent; }
+.przycisk-test:hover { border-color: #989c99; background: #f2f0eb; }
+.przycisk-test small { color: #707675; font-size: 10px; font-weight: 650; }
+.zakup-notka { margin: 11px 0 0; color: #747a79; font-size: 10px; line-height: 1.5; }
 
-.modal-tlo { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(5,7,8,.76); backdrop-filter: blur(8px); }
-.modal { position: relative; width: min(100%, 440px); padding: 30px; border: 1px solid rgba(255,255,255,.15); background: #17191a; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
-.modal-zamknij { position: absolute; top: 13px; right: 15px; width: 30px; height: 30px; border: 0; color: #b3b5b2; background: transparent; font-size: 24px; }
-.modal h3 { margin: 14px 0 0; color: #f5f3ef; font-size: 25px; font-weight: 650; letter-spacing: -.04em; }
-.modal-tekst, .modal-sukces > p { color: #aaadab; font-size: 12px; line-height: 1.6; }
-.modal-podsumowanie { margin: 21px 0; border-top: 1px solid var(--line); }
-.modal-podsumowanie > div { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.08); color: #aeb1ae; font-size: 11px; }
-.modal-podsumowanie strong { color: #f2f1ec; font-weight: 600; text-align: right; }
-.modal-podsumowanie .modal-suma strong { color: #f08a82; font-size: 16px; }
+.modal-tlo { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(5,7,8,.72); backdrop-filter: blur(5px); }
+.modal { position: relative; width: min(100%, 460px); padding: 32px; border: 1px solid rgba(255,255,255,.25); color: var(--ink); background: var(--paper-white); box-shadow: 0 24px 80px rgba(0,0,0,.45); }
+.modal-zamknij { position: absolute; top: 13px; right: 15px; width: 32px; height: 32px; border: 0; color: #626969; background: transparent; font-size: 24px; }
+.modal h3 { margin: 14px 0 0; color: var(--ink); font-size: 27px; font-weight: 700; letter-spacing: -.04em; }
+.modal-tekst, .modal-sukces > p { color: #6b7272; font-size: 13px; line-height: 1.6; }
+.modal-podsumowanie { margin: 22px 0; border-top: 1px solid var(--rule); }
+.modal-podsumowanie > div { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e7e5df; color: #646b6b; font-size: 12px; }
+.modal-podsumowanie strong { color: #292f30; font-weight: 650; text-align: right; }
+.modal-podsumowanie .modal-suma strong { color: var(--accent); font-size: 17px; }
 .modal-akcje { display: grid; grid-template-columns: 1fr 1.5fr; gap: 9px; }
-.modal-akcje button { min-height: 45px; border: 1px solid rgba(255,255,255,.2); color: #f2f1ec; background: transparent; font-size: 11px; font-weight: 650; }
-.modal-akcje button:last-child { border-color: var(--accent); background: var(--accent); }
+.modal-akcje button { min-height: 46px; border: 1px solid #ceccc6; color: #303637; background: transparent; font-size: 12px; font-weight: 650; }
+.modal-akcje button:last-child { border-color: var(--accent); color: #fff; background: var(--accent); }
 .modal-akcje button:last-child:hover { background: var(--accent-hover); }
 .modal-akcje button:last-child span { margin-left: 7px; }
 .modal-sukces { text-align: center; }
-.sukces-znak { width: 46px; height: 46px; display: grid; place-items: center; margin: 0 auto 17px; border: 1px solid #7b9d71; border-radius: 50%; color: #a8c49b; font-size: 21px; }
+.sukces-znak { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 17px; border: 1px solid #78916d; border-radius: 50%; color: #5b794f; font-size: 22px; }
 .modal-sukces h3 { margin-top: 12px; }
-.tablica { display: flex; flex-direction: column; gap: 7px; margin: 20px 0; padding: 13px; background: #e8e5dc; color: #222; }
-.tablica span { font-size: 8px; letter-spacing: .13em; }
-.tablica strong { font-size: 20px; letter-spacing: .12em; }
+.tablica { display: flex; flex-direction: column; gap: 7px; margin: 21px 0; padding: 14px; background: #e8e5dc; color: #222; }
+.tablica span { font-size: 9px; letter-spacing: .13em; }
+.tablica strong { font-size: 21px; letter-spacing: .12em; }
 .modal-sukces .przycisk-kup { justify-content: center; }
-.komunikat { position: fixed; z-index: 30; right: 26px; bottom: 25px; max-width: min(390px, calc(100vw - 48px)); padding: 13px 16px; transform: translateY(10px); opacity: 0; pointer-events: none; border-left: 3px solid #83ad75; color: #f3f1ed; background: #171a19; box-shadow: 0 10px 30px #0008; font-size: 12px; transition: opacity .18s, transform .18s; }
+.komunikat { position: fixed; z-index: 30; right: 26px; bottom: 25px; max-width: min(420px, calc(100vw - 48px)); padding: 14px 17px; transform: translateY(10px); opacity: 0; pointer-events: none; border-left: 3px solid #64835a; color: #202425; background: #f7f6f1; box-shadow: 0 10px 30px #0005; font-size: 13px; transition: opacity .18s, transform .18s; }
 .komunikat.widoczny { transform: translateY(0); opacity: 1; }
-.komunikat.blad { border-color: #d96359; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+.komunikat.blad { border-color: var(--accent); }
 
 @media (max-width: 1180px) {
-  .salon { grid-template-rows: 66px minmax(0, 1fr); }
-  .wnetrze { grid-template-columns: 270px minmax(0, 1fr) 300px; gap: 10px; padding-right: 20px; padding-left: 20px; }
-  .katalog { padding-right: 13px; padding-left: 13px; }
-  .szczegoly { padding-right: 15px; padding-left: 15px; }
-  .naglowek, .stopka { padding-right: 20px; padding-left: 20px; }
-  .pojazd-miniatura { flex-basis: 70px; width: 70px; }
-  .kategoria-przycisk { min-height: 28px; padding: 0 7px; }
+  .salon { grid-template-rows: 68px minmax(0, 1fr); }
+  .wnetrze { grid-template-columns: 300px minmax(0, 1fr) 320px; gap: 10px; padding-right: 18px; padding-left: 18px; }
+  .katalog { padding-right: 14px; padding-left: 14px; }
+  .szczegoly { padding-right: 16px; padding-left: 16px; }
+  .naglowek { padding-right: 18px; padding-left: 18px; }
+  .pojazd-miniatura { flex-basis: 78px; width: 78px; }
+  .kategoria-przycisk { min-height: 30px; padding: 0 8px; }
 }
 @media (max-width: 900px) {
-  .salon { grid-template-rows: 58px minmax(0, 1fr); }
+  .salon { grid-template-rows: 60px minmax(0, 1fr); }
   .naglowek { padding: 0 12px; }
-  .naglowek-srodek, .zamknij-opis, .stopka { display: none; }
+  .naglowek-srodek, .zamknij-opis { display: none; }
   .marka { min-width: 0; }
-  .wnetrze { grid-template-columns: minmax(220px, 29vw) minmax(0, 1fr) minmax(250px, 31vw); gap: 7px; padding: 8px 10px 64px; }
-  .katalog { padding: 13px 9px 0; }
-  .szczegoly { padding: 13px 11px 10px; }
-  .katalog h1 { font-size: 18px; }
+  .wnetrze { grid-template-columns: minmax(240px, 30vw) minmax(0, 1fr) minmax(270px, 32vw); gap: 7px; padding: 8px 10px 62px; }
+  .katalog { padding: 13px 10px 0; }
+  .szczegoly { padding: 13px 12px 10px; }
+  .katalog h1 { font-size: 19px; }
   .katalog-naglowek { margin-bottom: 11px; }
   .kategorie-tytul { margin-top: 12px; }
   .lista-naglowek { margin-top: 13px; }
-  .pojazd-miniatura { flex-basis: 54px; width: 54px; height: 44px; }
-  .pojazd-karta { min-height: 59px; gap: 7px; padding: 5px; }
-  .pojazd-miniatura svg { width: 53px; }
-  .pojazd-tresc b { font-size: 11px; }
-  .szczegoly-opis { padding: 13px 0; }
-  .cena-panel { padding: 12px 0; }
-  .specyfikacja { padding-top: 13px; }
-  .spec-wiersz { min-height: 28px; font-size: 10px; }
+  .pojazd-miniatura { flex-basis: 61px; width: 61px; height: 46px; }
+  .pojazd-karta { min-height: 62px; gap: 7px; padding: 5px; }
+  .pojazd-miniatura svg { width: 57px; }
+  .pojazd-tresc b { font-size: 12px; }
+  .szczegoly-opis { padding: 14px 0; }
+  .cena-panel { padding: 13px 0; }
+  .specyfikacja { padding-top: 14px; }
+  .spec-wiersz { min-height: 29px; font-size: 10px; }
   .spec-wiersz strong { font-size: 10px; }
-  .zakup { padding-top: 10px; }
-  .przycisk-kup { min-height: 41px; }
-  .przycisk-test { min-height: 37px; }
+  .zakup { padding-top: 11px; }
+  .przycisk-kup { min-height: 42px; }
+  .przycisk-test { min-height: 38px; }
   .obrot { gap: 5px; padding: 5px; }
   .obrot > span { display: none; }
 }
 @media (max-height: 740px) {
-  .salon { grid-template-rows: 58px minmax(0, 1fr); }
-  .wnetrze { padding-top: 7px; }
+  .salon { grid-template-rows: 62px minmax(0, 1fr); }
+  .wnetrze { padding-top: 7px; padding-bottom: 64px; }
   .katalog { padding-top: 13px; }
-  .katalog h1 { font-size: 18px; }
+  .katalog h1 { font-size: 19px; }
   .katalog-naglowek { margin-bottom: 10px; }
   .kategorie-tytul { margin: 12px 0 7px; }
   .lista-naglowek { margin-top: 13px; }
-  .pojazd-karta { min-height: 58px; }
-  .pojazd-miniatura { height: 44px; }
+  .pojazd-karta { min-height: 62px; }
+  .pojazd-miniatura { height: 46px; }
   .szczegoly { padding-top: 14px; padding-bottom: 10px; }
   .szczegoly-gora { padding-bottom: 10px; }
   .szczegoly-opis { padding: 12px 0; }
   .cena-panel { padding: 11px 0; }
   .specyfikacja { padding-top: 11px; }
-  .spec-wiersz { min-height: 26px; }
+  .spec-wiersz { min-height: 27px; }
   .zakup { padding-top: 9px; }
   .metody { margin-bottom: 7px; }
-  .metoda { height: 35px; }
-  .przycisk-kup { min-height: 38px; }
-  .przycisk-test { min-height: 34px; }
+  .metoda { height: 36px; }
+  .przycisk-kup { min-height: 39px; }
+  .przycisk-test { min-height: 35px; }
   .zakup-notka { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
