@@ -17,10 +17,9 @@
             <small>MOTOR COMPANY <i>·</i> LOS SANTOS</small>
           </div>
         </div>
-        <div class="naglowek-srodek">SALON SAMOCHODOWY</div>
+        <div class="naglowek-srodek">WYBIERZ. OBEJRZYJ. JEDŹ.</div>
         <div class="naglowek-prawo">
-          <span class="skrot-klawisza">ESC</span>
-          <span class="zamknij-opis">Zamknij salon</span>
+          <span class="skrot-klawisza">ESC</span><span class="zamknij-opis">Zamknij</span>
           <button class="zamknij" id="zamknij" type="button" aria-label="Zamknij salon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg>
           </button>
@@ -28,49 +27,13 @@
       </header>
 
       <div class="wnetrze">
-        <aside class="katalog" aria-label="Katalog pojazdów">
-          <div class="katalog-naglowek">
-            <div>
-              <div class="eyebrow">NASZA OFERTA</div>
-              <h1>Znajdź swój<br /><em>następny samochód.</em></h1>
-            </div>
-            <span class="indeks"><b id="liczba-pojazdow">00</b><small>aut</small></span>
-          </div>
-
-          <label class="pole-szukania" for="szukaj">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-            <input id="szukaj" type="search" placeholder="Marka lub model" autocomplete="off" maxlength="70" />
-            <span class="szukaj-oznaka">⌕</span>
-          </label>
-
-          <div class="sekcja-pasek kategorie-tytul"><span>KATEGORIE</span><span id="liczba-kategorii">00</span></div>
-          <div class="kategorie" id="kategorie" aria-label="Filtruj kategorię"></div>
-
-          <div class="lista-naglowek">
-            <div class="sekcja-pasek"><span>DOSTĘPNE POJAZDY</span></div>
-            <label class="sortowanie-etykieta" for="sortowanie">
-              <span>Sortuj:</span>
-              <select id="sortowanie" aria-label="Sortowanie pojazdów">
-                <option value="domyslnie">Polecane</option>
-                <option value="rosnaco">Cena rosnąco</option>
-                <option value="malejaco">Cena malejąco</option>
-                <option value="alfabetycznie">Nazwa A–Z</option>
-              </select>
-            </label>
-          </div>
-          <div class="lista-pojazdow" id="lista-pojazdow" aria-live="polite"></div>
-          <div class="katalog-stopka"><span class="status-punkt"></span> Oglądasz ofertę salonu</div>
-        </aside>
-
         <section class="ekspozycja" aria-label="Podgląd pojazdu w salonie">
           <div class="ekspozycja-gora">
             <div class="pojazd-na-scenie">
-              <span class="scena-etykieta">WYBRANY POJAZD</span>
-              <strong id="nazwa-na-scenie">—</strong>
-              <span class="scena-model">MODEL <b id="model-glowny">—</b></span>
+              <span id="nazwa-na-scenie">—</span><span id="model-glowny">—</span>
             </div>
             <div class="obrot" aria-label="Obróć podgląd pojazdu">
-              <span>OBRÓĆ</span>
+              <span>OBRÓĆ WIDOK</span>
               <div class="obrot-przyciski">
                 <button id="obroc-lewo" aria-label="Obróć w lewo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
                 <button id="obroc-prawo" aria-label="Obróć w prawo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
@@ -80,86 +43,109 @@
           <div id="brak-podgladu" class="blad-podgladu" hidden>Nie udało się załadować podglądu. Wybierz pojazd ponownie.</div>
           <div class="scena-demo" aria-hidden="true">
             <svg viewBox="0 0 760 330" role="presentation">
-              <defs><linearGradient id="karoseria" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#bfc5c6"/><stop offset=".55" stop-color="#596367"/><stop offset="1" stop-color="#22292d"/></linearGradient></defs>
-              <ellipse cx="380" cy="276" rx="292" ry="22" fill="#000" opacity=".35"/>
-              <path d="M82 224 113 191q22-22 76-31l78-80q20-20 54-20h107q46 0 76 35l52 63 86 22q28 8 37 32l6 32q1 13-13 16l-58 6H137l-50-12q-14-4-12-19z" fill="url(#karoseria)" stroke="#dce0dc" stroke-opacity=".38" stroke-width="2"/>
-              <path d="m282 91-71 68 139 1V72h-22q-28 0-46 19Zm85-19v88l151-1-39-48q-25-38-62-39z" fill="#141a1e" stroke="#aab0b0" stroke-opacity=".45" stroke-width="2"/>
-              <path d="m108 196 96-5m354 3 96 23M330 170v60m114-60v60" fill="none" stroke="#161b1e" stroke-width="5"/>
-              <path d="m82 224 55 9m535-4 42 6" fill="none" stroke="#ed6456" stroke-width="5"/>
-              <circle cx="208" cy="244" r="43" fill="#141719" stroke="#7e8586" stroke-width="8"/><circle cx="208" cy="244" r="17" fill="#343a3b" stroke="#a8ada9" stroke-width="4"/>
-              <circle cx="566" cy="244" r="43" fill="#141719" stroke="#7e8586" stroke-width="8"/><circle cx="566" cy="244" r="17" fill="#343a3b" stroke="#a8ada9" stroke-width="4"/>
+              <defs><linearGradient id="karoseria" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c6c9c6"/><stop offset=".55" stop-color="#727b7b"/><stop offset="1" stop-color="#343b3c"/></linearGradient></defs>
+              <ellipse cx="380" cy="276" rx="292" ry="22" fill="#000" opacity=".3"/>
+              <path d="M82 224 113 191q22-22 76-31l78-80q20-20 54-20h107q46 0 76 35l52 63 86 22q28 8 37 32l6 32q1 13-13 16l-58 6H137l-50-12q-14-4-12-19z" fill="url(#karoseria)" stroke="#dce0dc" stroke-opacity=".42" stroke-width="2"/>
+              <path d="m282 91-71 68 139 1V72h-22q-28 0-46 19Zm85-19v88l151-1-39-48q-25-38-62-39z" fill="#202728" stroke="#c0c5c2" stroke-opacity=".5" stroke-width="2"/>
+              <path d="m108 196 96-5m354 3 96 23M330 170v60m114-60v60" fill="none" stroke="#252b2c" stroke-width="5"/>
+              <path d="m82 224 55 9m535-4 42 6" fill="none" stroke="#c63d35" stroke-width="5"/>
+              <circle cx="208" cy="244" r="43" fill="#171b1c" stroke="#8d9492" stroke-width="8"/><circle cx="208" cy="244" r="17" fill="#343a3b" stroke="#bdc1be" stroke-width="4"/>
+              <circle cx="566" cy="244" r="43" fill="#171b1c" stroke="#8d9492" stroke-width="8"/><circle cx="566" cy="244" r="17" fill="#343a3b" stroke="#bdc1be" stroke-width="4"/>
               <path d="M111 224h29m486 2h27" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
             </svg>
-            <span>PODGLĄD 3D JEST DOSTĘPNY W GRZE</span>
+            <span>W GRZE ZOBACZYSZ AUTO W PEŁNYM 3D</span>
           </div>
         </section>
 
-        <aside class="szczegoly" aria-label="Szczegóły i zakup pojazdu">
-          <div class="szczegoly-gora">
-            <div><span class="eyebrow">SZCZEGÓŁY OFERTY</span><div class="oferta-numer">POJAZD <b id="numer-oferty">001</b></div></div>
-            <span class="znacznik-kategorii" id="kategoria-pojazdu">—</span>
-          </div>
-          <div class="szczegoly-opis">
-            <div class="model-marki" id="marka-pojazdu">WYBIERZ POJAZD</div>
-            <h2 id="nazwa-pojazdu">—</h2>
-            <div class="szczegoly-podtytul">Model <span id="model-pojazdu">—</span></div>
-          </div>
-          <div class="cena-panel">
-            <span class="cena-etykieta">CENA</span>
-            <div class="cena" id="cena-pojazdu">—</div>
-            <span class="cena-adnotacja">Cena zakupu pojazdu</span>
-          </div>
-          <div class="specyfikacja">
-            <div class="specyfikacja-tytul">W CENIE ZAKUPU</div>
-            <div class="spec-wiersz"><span>Producent</span><strong id="spec-marka">—</strong></div>
-            <div class="spec-wiersz"><span>Kategoria</span><strong id="spec-kategoria">—</strong></div>
-            <div class="spec-wiersz"><span>Dostawa</span><strong>Twój garaż</strong></div>
-            <div class="spec-wiersz"><span>Rejestracja</span><strong>W cenie</strong></div>
-          </div>
-
-          <div class="zakup">
-            <div class="platnosc-naglowek">SPOSÓB PŁATNOŚCI</div>
-            <div class="metody" role="radiogroup" aria-label="Metoda płatności">
-              <button id="platnosc-bank" type="button" class="metoda aktywna" data-metoda="bank" role="radio" aria-checked="true">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5M5 10v9m5-9v9m4-9v9m5-9v9M3 20h18"/></svg><span>Bank</span><span class="okrag"></span>
-              </button>
-              <button id="platnosc-gotowka" type="button" class="metoda" data-metoda="gotowka" role="radio" aria-checked="false">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span>Gotówka</span><span class="okrag"></span>
-              </button>
+        <section class="control-dock" aria-label="Wybór i zakup pojazdu">
+          <aside class="katalog" aria-label="Katalog pojazdów">
+            <div class="katalog-naglowek">
+              <div class="heading-copy"><span class="eyebrow">KATALOG POJAZDÓW</span><h1>Wybierz samochód</h1></div>
+              <span class="indeks"><b id="liczba-pojazdow">00</b><small>ofert</small></span>
+              <label class="pole-szukania" for="szukaj">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                <input id="szukaj" type="search" placeholder="Marka lub model" autocomplete="off" maxlength="70" />
+              </label>
             </div>
-            <button class="przycisk-kup" id="kup" type="button"><span>Kup ten pojazd</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-            <button class="przycisk-test" id="jazda" type="button"><span>Umów jazdę testową</span><small id="czas-testu">120 SEK.</small></button>
-            <p class="zakup-notka">Po zakupie samochód trafi bezpośrednio do Twojego garażu.</p>
-          </div>
-        </aside>
+            <div class="kategorie-toolbar">
+              <div class="sekcja-pasek kategorie-tytul"><span>KATEGORIE</span><span id="liczba-kategorii">00</span></div>
+              <div class="kategorie" id="kategorie" aria-label="Filtruj kategorię"></div>
+              <label class="sortowanie-etykieta" for="sortowanie">
+                <span>Sortuj</span>
+                <select id="sortowanie" aria-label="Sortowanie pojazdów">
+                  <option value="domyslnie">Polecane</option>
+                  <option value="rosnaco">Cena rosnąco</option>
+                  <option value="malejaco">Cena malejąco</option>
+                  <option value="alfabetycznie">Nazwa A–Z</option>
+                </select>
+              </label>
+            </div>
+            <div class="lista-pojazdow" id="lista-pojazdow" aria-live="polite"></div>
+          </aside>
+
+          <aside class="szczegoly" aria-label="Szczegóły i zakup pojazdu">
+            <div class="szczegoly-gora">
+              <span class="eyebrow">WYBRANY POJAZD</span>
+              <span class="znacznik-kategorii" id="kategoria-pojazdu">—</span>
+              <span class="sr-only">Oferta <b id="numer-oferty">001</b></span>
+            </div>
+            <div class="podsumowanie-auta">
+              <div class="szczegoly-opis">
+                <div class="model-marki" id="marka-pojazdu">WYBIERZ POJAZD</div>
+                <h2 id="nazwa-pojazdu">—</h2>
+                <div class="szczegoly-podtytul">Model <span id="model-pojazdu">—</span></div>
+              </div>
+              <div class="cena-panel">
+                <span class="cena-etykieta">CENA</span>
+                <div class="cena" id="cena-pojazdu">—</div>
+              </div>
+            </div>
+            <div class="sr-only" aria-hidden="true">
+              <span id="spec-marka">—</span><span id="spec-kategoria">—</span>
+            </div>
+            <div class="zakup">
+              <div class="metody" role="radiogroup" aria-label="Metoda płatności">
+                <button id="platnosc-bank" type="button" class="metoda aktywna" data-metoda="bank" role="radio" aria-checked="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5M5 10v9m5-9v9m4-9v9m5-9v9M3 20h18"/></svg><span>Bank</span><span class="okrag"></span>
+                </button>
+                <button id="platnosc-gotowka" type="button" class="metoda" data-metoda="gotowka" role="radio" aria-checked="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span>Gotówka</span><span class="okrag"></span>
+                </button>
+              </div>
+              <div class="akcje-zakupu">
+                <button class="przycisk-kup" id="kup" type="button"><span>Kup pojazd</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+                <button class="przycisk-test" id="jazda" type="button"><span>Jazda testowa</span><small id="czas-testu">120 SEK.</small></button>
+              </div>
+              <p class="zakup-notka">Dostawa do garażu. Rejestracja w cenie.</p>
+            </div>
+          </aside>
+        </section>
       </div>
 
+      <div class="modal-tlo" id="modal-potwierdz" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-tytul">
+          <button class="modal-zamknij" type="button" id="modal-anuluj-x" aria-label="Anuluj zakup">×</button>
+          <span class="eyebrow">POTWIERDZENIE ZAKUPU</span>
+          <h3 id="modal-tytul">Kupujesz nowy samochód</h3>
+          <p class="modal-tekst">Sprawdź szczegóły przed zatwierdzeniem.</p>
+          <div class="modal-podsumowanie">
+            <div><span>Pojazd</span><strong id="modal-auto">—</strong></div>
+            <div><span>Płatność</span><strong id="modal-metoda">—</strong></div>
+            <div class="modal-suma"><span>Do zapłaty</span><strong id="modal-cena">—</strong></div>
+          </div>
+          <div class="modal-akcje"><button id="modal-anuluj" type="button">Wróć</button><button id="modal-kup" type="button">Potwierdź zakup <span>→</span></button></div>
+        </section>
+      </div>
+      <div class="modal-tlo" id="modal-sukces" hidden>
+        <section class="modal modal-sukces" role="dialog" aria-modal="true" aria-labelledby="sukces-tytul">
+          <div class="sukces-znak">✓</div><span class="eyebrow">ZAKUP ZAKOŃCZONY</span>
+          <h3 id="sukces-tytul">Szerokiej drogi!</h3><p>Twój pojazd jest już w garażu.</p>
+          <div class="tablica"><span>TABLICA REJESTRACYJNA</span><strong id="sukces-tablica">—</strong></div>
+          <button id="sukces-zamknij" type="button" class="przycisk-kup">Wróć do salonu <span>→</span></button>
+        </section>
+      </div>
+      <div id="komunikat" class="komunikat" role="status" aria-live="polite"></div>
     </main>
-
-    <div class="modal-tlo" id="modal-potwierdz" hidden>
-      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-tytul">
-        <button class="modal-zamknij" type="button" id="modal-anuluj-x" aria-label="Anuluj zakup">×</button>
-        <span class="eyebrow">POTWIERDZENIE ZAKUPU</span>
-        <h3 id="modal-tytul">Kupujesz nowy samochód</h3>
-        <p class="modal-tekst">Sprawdź szczegóły przed zatwierdzeniem.</p>
-        <div class="modal-podsumowanie">
-          <div><span>Pojazd</span><strong id="modal-auto">—</strong></div>
-          <div><span>Płatność</span><strong id="modal-metoda">—</strong></div>
-          <div class="modal-suma"><span>Do zapłaty</span><strong id="modal-cena">—</strong></div>
-        </div>
-        <div class="modal-akcje"><button id="modal-anuluj" type="button">Wróć</button><button id="modal-kup" type="button">Potwierdź zakup <span>→</span></button></div>
-      </section>
-    </div>
-    <div class="modal-tlo" id="modal-sukces" hidden>
-      <section class="modal modal-sukces" role="dialog" aria-modal="true" aria-labelledby="sukces-tytul">
-        <div class="sukces-znak">✓</div><span class="eyebrow">ZAKUP ZAKOŃCZONY</span>
-        <h3 id="sukces-tytul">Szerokiej drogi!</h3>
-        <p>Twój pojazd jest już w garażu.</p>
-        <div class="tablica"><span>TABLICA REJESTRACYJNA</span><strong id="sukces-tablica">—</strong></div>
-        <button id="sukces-zamknij" type="button" class="przycisk-kup">Wróć do salonu <span>→</span></button>
-      </section>
-    </div>
-    <div id="komunikat" class="komunikat" role="status" aria-live="polite"></div>
   </div>
   <script src="app.js"></script>
 </body>
