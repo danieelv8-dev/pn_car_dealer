@@ -68,7 +68,7 @@ Config.Pojazdy = {
 
 -- Ustawienia nowego interfejsu NUI i kamery pokazowej.
 Config.UI = {
-    KolorAkcentu = '#D64B43',
+    KolorAkcentu = '#C63D35',
     -- Pozycja KAMERY w świecie GTA V, a nie przesunięcie od samochodu!
     -- Dla tych koordynatów kamera stoi tuż przy Premium Deluxe Motorsport.
     TrybKamery = 'swiat', -- 'swiat' = koordynaty, 'wzgledem_pojazdu' = offset
