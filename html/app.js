@@ -79,7 +79,7 @@ function otworz(dane) {
   stan.waluta = typeof dane.waluta === 'string' ? dane.waluta : '$';
   stan.czasJazdy = Number(dane.czasJazdy) || 120;
   if (typeof dane.kolor === 'string' && /^#[\da-f]{6}$/i.test(dane.kolor)) {
-    document.documentElement.style.setProperty('--akcent', dane.kolor);
+    document.documentElement.style.setProperty('--accent', dane.kolor);
   }
   stan.otwarty = true;
   stan.kategoria = 'wszystkie';
