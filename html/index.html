@@ -15,7 +15,7 @@
           <div class="znak">N<span>.</span></div>
           <div class="marka-tekst"><b>PROJECT <span>NASHVILLE</span></b><small>MOTOR COMPANY <i>///</i> LOS SANTOS</small></div>
         </div>
-        <div class="naglowek-srodek"><span class="kreska"></span> SALON SAMOCHODOWY <span class="naglowek-numer">/ 01</span></div>
+        <div class="naglowek-srodek"><span class="kreska"></span> SALON SAMOCHODOWY</div>
         <div class="naglowek-prawo"><span class="status-punkt"></span><span class="status-tekst">OFERTA POJAZDÓW</span><button class="zamknij" id="zamknij" type="button" aria-label="Zamknij salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div>
       </header>
       <div class="wnetrze">
@@ -30,10 +30,10 @@
         </aside>
         <!-- Środek jest CAŁKOWICIE PRZEZROCZYSTY: w FiveM widać prawdziwy świat GTA V i lokalny model samochodu. -->
         <section class="ekspozycja" aria-label="Podgląd prawdziwego pojazdu w świecie FiveM">
-          <div class="ekspozycja-gora"><div class="etykieta ekspozycja-etykieta"><span class="punkt-swiatla"></span> PODGLĄD NA ŻYWO / FIVEM</div><div class="ekspozycja-kod">MODEL / <span id="model-glowny">AUTO</span></div></div>
+          <div class="ekspozycja-gora"><div class="etykieta ekspozycja-etykieta"><span class="punkt-swiatla"></span> PODGLĄD POJAZDU</div><div class="ekspozycja-kod">MODEL <span id="model-glowny">AUTO</span></div></div>
           <div class="ekspozycja-srodek" aria-hidden="true"></div>
           <div class="ekspozycja-dol">
-            <div class="nazwa-na-scenie"><span class="mala-nazwa">AKTUALNIE WYBRANY</span><strong id="nazwa-na-scenie">—</strong><small>POJAZD 3D W ŚWIECIE GRY</small></div>
+            <div class="nazwa-na-scenie"><span class="mala-nazwa">AKTUALNIE WYBRANY</span><strong id="nazwa-na-scenie">—</strong><small>PODGLĄD W SALONIE</small></div>
             <div class="obrot"><span>OBRÓT MODELU</span><div class="obrot-przyciski"><button id="obroc-lewo" aria-label="Obróć samochód w lewo" type="button"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button><button id="obroc-prawo" aria-label="Obróć samochód w prawo" type="button"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div>
           </div>
           <div id="brak-podgladu" class="blad-podgladu" hidden>Nie udało się załadować pojazdu w świecie FiveM.</div>
@@ -45,8 +45,8 @@
           <div class="linia-akcentu"></div>
           <div class="cena-panel"><span class="etykieta">CENA POJAZDU</span><div class="cena" id="cena-pojazdu">—</div><span class="cena-adnotacja">Cena jednorazowa • bez ukrytych opłat</span></div>
           <div class="linia-zwykla"></div>
-          <div class="specyfikacja"><div class="sekcja-pasek"><span>INFORMACJE</span><span>02 / 03</span></div><div class="spec-wiersz"><span>Producent / marka</span><strong id="spec-marka">—</strong></div><div class="spec-wiersz"><span>Kategoria</span><strong id="spec-kategoria">—</strong></div><div class="spec-wiersz"><span>Odbiór pojazdu</span><strong>Twój garaż</strong></div><div class="spec-wiersz"><span>Tablice rejestracyjne</span><strong>W cenie</strong></div></div>
-          <div class="zakup"><div class="sekcja-pasek platnosc-naglowek"><span>METODA PŁATNOŚCI</span><span>03 / 03</span></div><div class="metody" role="radiogroup" aria-label="Metoda płatności"><button id="platnosc-bank" type="button" class="metoda aktywna" data-metoda="bank" role="radio" aria-checked="true"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5M5 10v9m5-9v9m4-9v9m5-9v9M3 20h18"/></svg><span>Bank</span><span class="okrag"></span></button><button id="platnosc-gotowka" type="button" class="metoda" data-metoda="gotowka" role="radio" aria-checked="false"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span>Gotówka</span><span class="okrag"></span></button></div><button class="przycisk-kup" id="kup" type="button"><svg viewBox="0 0 24 24"><path d="m3 7 2 12h14l2-12-6 5-3-7-3 7z"/></svg><span>KUP POJAZD</span><svg class="strzalka" viewBox="0 0 24 24"><path d="m5 12h14m-6-6 6 6-6 6"/></svg></button><button class="przycisk-test" id="jazda" type="button"><svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 16 0M12 14l4-5M6 18h12"/></svg><span>JAZDA TESTOWA <small id="czas-testu">120 SEK.</small></span><svg class="strzalka" viewBox="0 0 24 24"><path d="m5 12h14m-6-6 6 6-6 6"/></svg></button><p class="zakup-notka"><svg viewBox="0 0 24 24"><path d="m12 3 8 4v5c0 5-3 8-8 10-5-2-8-5-8-10V7zM9 12l2 2 4-4"/></svg> Zakup jest zapisywany bezpośrednio na Twoją postać.</p></div>
+          <div class="specyfikacja"><div class="sekcja-pasek"><span>INFORMACJE</span></div><div class="spec-wiersz"><span>Producent / marka</span><strong id="spec-marka">—</strong></div><div class="spec-wiersz"><span>Kategoria</span><strong id="spec-kategoria">—</strong></div><div class="spec-wiersz"><span>Odbiór pojazdu</span><strong>Twój garaż</strong></div><div class="spec-wiersz"><span>Tablice rejestracyjne</span><strong>W cenie</strong></div></div>
+          <div class="zakup"><div class="sekcja-pasek platnosc-naglowek"><span>METODA PŁATNOŚCI</span></div><div class="metody" role="radiogroup" aria-label="Metoda płatności"><button id="platnosc-bank" type="button" class="metoda aktywna" data-metoda="bank" role="radio" aria-checked="true"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5M5 10v9m5-9v9m4-9v9m5-9v9M3 20h18"/></svg><span>Bank</span><span class="okrag"></span></button><button id="platnosc-gotowka" type="button" class="metoda" data-metoda="gotowka" role="radio" aria-checked="false"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span>Gotówka</span><span class="okrag"></span></button></div><button class="przycisk-kup" id="kup" type="button"><svg viewBox="0 0 24 24"><path d="m3 7 2 12h14l2-12-6 5-3-7-3 7z"/></svg><span>KUP POJAZD</span><svg class="strzalka" viewBox="0 0 24 24"><path d="m5 12h14m-6-6 6 6-6 6"/></svg></button><button class="przycisk-test" id="jazda" type="button"><svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 16 0M12 14l4-5M6 18h12"/></svg><span>JAZDA TESTOWA <small id="czas-testu">120 SEK.</small></span><svg class="strzalka" viewBox="0 0 24 24"><path d="m5 12h14m-6-6 6 6-6 6"/></svg></button><p class="zakup-notka"><svg viewBox="0 0 24 24"><path d="m12 3 8 4v5c0 5-3 8-8 10-5-2-8-5-8-10V7zM9 12l2 2 4-4"/></svg> Zakup jest zapisywany bezpośrednio na Twoją postać.</p></div>
         </aside>
       </div>
       <footer class="stopka"><span>© PROJECT NASHVILLE <span class="stopka-rok">2026</span></span><span>PRZEGLĄD MODELI NA ŻYWO</span><span>DESIGNED FOR LOS SANTOS <b>///</b></span></footer>
@@ -55,9 +55,6 @@
     <div class="modal-tlo" id="modal-sukces" hidden><section class="modal modal-sukces" role="dialog" aria-modal="true" aria-labelledby="sukces-tytul"><div class="sukces-znak">✓</div><span class="etykieta">ZAKUP ZAKOŃCZONY</span><h3 id="sukces-tytul">Szerokiej drogi!</h3><p>Twój pojazd został zapisany w garażu.</p><div class="tablica"><span>TABLICA REJESTRACYJNA</span><strong id="sukces-tablica">—</strong></div><button id="sukces-zamknij" type="button" class="przycisk-kup">WRÓĆ DO SALONU <span>→</span></button></section></div>
     <div id="komunikat" class="komunikat" role="status" aria-live="polite"></div>
   </div>
-  <script src="app.js"></script>
-</body>
-</html>
-src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
